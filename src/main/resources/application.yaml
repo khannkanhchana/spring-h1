@@ -1,0 +1,38 @@
+info:
+  name: springCoreFeaturesApp
+  version: 1.0.0
+  developer: kanhchana
+  domain: facebook.com
+
+
+  # work with type-safe
+app-config:
+  name: SpringBootApp
+  description: Test
+  version: 1.0.1
+  security:
+    jwt-secret: verysecured123
+    expiration: 365
+  kafka:
+    topic: student-topic
+    retry-count: 3
+
+spring:
+  threads:
+    virtual:
+      enabled: true
+  application:
+    name:spring-boot
+# configuration for exposing endpoint for actuator
+
+management:
+  info:
+    env:
+      enabled: true
+
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,beans
+server:
+  port: 9090
